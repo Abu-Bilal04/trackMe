@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SafeTrack | Emergency System</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="top-bar">
+            <div class="brand">
+                <div class="pulse-icon"></div>
+                <h1>SafeTrack</h1>
+            </div>
+            <button id="settings-btn" class="icon-btn" aria-label="Settings">⚙️</button>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- SOS Section -->
+            <section class="sos-section">
+                <button id="sos-btn" class="sos-button">
+                    <span class="sos-text">SOS</span>
+                    <span class="sos-sub">SEND ALERT</span>
+                </button>
+                <div id="status-msg" class="status-message">Ready to track</div>
+            </section>
+
+            <!-- Location Info -->
+            <section class="location-card">
+                <div class="location-header">
+                    <h2>Current Location</h2>
+                    <span id="gps-accuracy" class="badge">-- meters</span>
+                </div>
+                <div class="coords-display">
+                    <div class="coord-box">
+                        <label>LATITUDE</label>
+                        <span id="lat-display">--.----</span>
+                    </div>
+                    <div class="coord-box">
+                        <label>LONGITUDE</label>
+                        <span id="lng-display">--.----</span>
+                    </div>
+                </div>
+                <!-- Map Container -->
+                <div id="map" class="map-view"></div>
+            </section>
+
+            <!-- Contacts Preview -->
+            <section class="contacts-preview">
+                <div class="section-header">
+                    <h2>Emergency Contacts</h2>
+                    <button id="manage-contacts-btn" class="text-btn">Manage</button>
+                </div>
+                <ul id="active-contacts-list" class="contacts-list-mini">
+                    <!-- Populated by JS -->
+                    <li class="empty-state">No contacts added</li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Settings/Contacts Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Emergency Contacts</h2>
+                    <button id="close-modal" class="icon-btn">✕</button>
+                </div>
+                <div class="modal-body">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="contact-name" placeholder="Name (e.g. Mom)" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="contact-phone" placeholder="Phone (with country code)" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Contact</button>
+                    </form>
+                    <div class="contacts-manager-list" id="full-contacts-list">
+                        <!-- Full list here -->
+                    </div>
+                    <div class="settings-info">
+                        <p><strong>Note:</strong> Alerts use your phone's default SMS or WhatsApp. Data is stored
+                            locally on your device.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
